@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="background">
+  <div class="form-container">
+    <h2>Admin Register</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-message">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('admin_register') }}">
+      <label>Admin ID:</label>
+      <input type="text" name="admin_id" required>
+
+      <label>Username:</label>
+      <input type="text" name="username" required>
+
+      <label>Email:</label>
+      <input type="email" name="email" required>
+
+      <label>Password:</label>
+      <div class="password-field">
+        <input type="password" id="admin-password" name="password" required>
+        <span class="eye-icon" onclick="toggleAdminPassword()">👁</span>
+      </div>
+
+      <div style="text-align: center;">
+        <button type="submit" class="btn">Register</button>
+      </div>
+
+      <a href="{{ url_for('admin_login') }}" class="register-admin-back-btn">Back to Login</a>
+    </form>
+  </div>
+
+  <script>
+    function toggleAdminPassword() {
+      const p = document.getElementById("admin-password");
+      p.type = p.type === "password" ? "text" : "password";
+    }
+  </script>
+</body>
+</html>

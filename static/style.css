@@ -1,0 +1,472 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
+  background: url("background.jpg") no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+.form-container {
+  background-color: white;
+  padding: 40px 30px;
+  margin: 60px auto;
+  border-radius: 15px;
+  width: 95%;
+  max-width: 550px;
+  box-shadow: 0 0 20px rgba(23, 89, 150, 0.3);
+  text-align: left;
+  position: relative;
+  padding-top: 25px;
+  padding-bottom: 25px;
+}
+
+.welcome-container {
+  background-color: rgba(255, 255, 255, 0.93);
+  padding: 50px 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  width: 95%;
+  max-width: 550px;
+  margin: 145px auto;
+  text-align: center;
+  backdrop-filter: blur(3px);
+}
+
+h2,
+.welcome-heading {
+  font-size: 24px;
+  color: #003f87;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 25px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 24px;
+  background-color: #003f87;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+  position: relative;
+  z-index: 10;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.password-field {
+  position: relative;
+  margin-top: 0px;
+  margin-bottom: 20px;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 40px;
+  box-sizing: border-box;
+}
+
+.password-container {
+  position: relative;
+  width: 100%;
+}
+.password-container input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.eye-icon {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  font-size: 20px;
+  cursor: pointer;
+  color: #333;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.flash-message {
+  list-style: none;
+  padding: 10px;
+  margin: 10px 0;
+  background-color: #ffd4d4;
+  color: #a00;
+  border-radius: 6px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.link-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  position: relative;
+  z-index: 1;
+  gap: 12px;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.link-buttons a {
+  font-size: 14px;
+  color: #003366;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.back-btn,
+.register-admin-back-btn,
+.admin-back-btn,
+.back-registered,
+.back-welcome {
+  width: fit-content;
+  min-width: 130px;
+  padding: 12px 24px;
+  display: block;
+  margin: 25px auto;
+  text-align: center;
+  color: #fff;
+  background-color: #003f87;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.back-btn {
+  margin: 8px auto 0;
+  padding: 10px 10px;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+}
+
+.admin-back-btn {
+  background-color: #003f87;
+  position: relative;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 17px;
+  cursor: pointer;
+  display: inline-block;
+  margin: 0px auto 0;
+  left: 183px;
+  top: 0px;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.back-registered {
+  left: 0px;
+  cursor: pointer;
+  display: block;
+  width: fit-content;
+}
+
+.back-welcome {
+  padding: 10px 20px;
+}
+
+.register-admin-back-btn {
+  background-color: #003f87;
+  position: relative;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 17px;
+  cursor: pointer;
+  display: inline-block;
+  margin: 0px auto 0;
+  left: 195px;
+  top: 10px;
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.student-card {
+  background: linear-gradient(135deg, #016dc0c6, #0160c0c6);
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.student-card h3 {
+  margin: 0 0 10px;
+  color: #ffff64;
+  font-weight: bold;
+  font-size: 18px;
+  text-shadow: 1px 1px 3px #000;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.action-buttons a {
+  padding: 8px 14px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 14px;
+  color: white;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.view-btn { background-color: #049125e9; }
+.update-btn { background-color: #e94e07; }
+.delete-btn { background-color: #dc3545; }
+
+img { max-width: 100%; border-radius: 10px; margin-top: 10px; }
+
+.profile-block { display: block; }
+.profile-block .row { display: block; margin-bottom: 15px; }
+.profile-block .label { display: block; font-weight: bold; margin-bottom: 3px; }
+.profile-block .value { display: block; word-break: break-word; }
+.profile-block .row.address-row { width: 100%; }
+.profile-block .row.photo-row,
+.profile-block .photo-container { width: 100%; margin-top: 8px; clear: both; }
+.photo-container img { max-width: 300px; border-radius: 10px; }
+.profile-photo { position: absolute; top: 100px; right: 100px; width: 150px; height: 170px; }
+
+.button-group { display: flex; justify-content: center; gap: 8px; }
+
+.admin-form .login-btn-container {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.admin-form .admin-register-btn {
+  display: inline-block;
+  background-color: #003f87;
+  color: white;
+  border-radius: 6px;
+  margin: 12px auto 0;
+  margin-left: 225px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 63, 135, 0.3);
+}
+
+.admin-form .link-buttons {
+  margin-top: 10px;
+  padding: 0;
+}
+
+.admin-form * { box-sizing: border-box; }
+
+.admin-form .register-btn-container {
+  margin-top: 10px;
+  margin-left: 0px;
+}
+
+.student-form {
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.student-form .login-btn-container {
+  display: block;
+  text-align: center;
+  margin: 0px auto;
+}
+
+.student-form .register-btn-container {
+  text-align: center;
+}
+
+.register-btn-container {
+  margin-left: 0px;
+  margin-top: 0px;
+}
+
+.student-form .link-buttons {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0;
+  top: auto;
+}
+
+.forget-form .VerifyOTP-btn {
+  display: block;
+  margin: 18px auto 0;
+}
+
+.forget-form .student-form {
+  display: block;
+  margin-top: 0;
+}
+
+.back-login {
+  display: block;
+  margin: 12px auto 0;
+  text-align: center;
+  padding: 12px 18px;
+  font-size: 16px;
+  max-width: fit-content;
+  width: fit-content;
+  min-width: 130px;
+  margin: 25px auto;
+  padding: 12px 24px;
+  background-color: #003f87;
+  color: #fff;
+  border-radius: 8px;
+}
+
+.register-links {
+  text-align: center;
+}
+
+.register-links a {
+  color: #003f87;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.verify_otp-links,
+.admin_forgot_password-links,
+.admin_verify_otp-links,
+.admin_reset_password-links {
+  margin-top: 0;
+  padding-left: 0;
+}
+
+.forget-form {
+  padding:20px;
+  margin:50px auto;
+}
+
+.send-otp-btn,
+.SendOTP-btn{
+  display: inline-block;
+  position: relative;
+  padding: 12px 24px;
+  left: 210px;
+  background-color: #003f87;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+  margin: 12px auto 0;
+  width: fit-content;
+}
+
+.verify-otp-btn,
+.VerifyOTP-btn {
+  display: inline-block;
+  position: relative;
+  padding: 12px 24px;
+  background-color: #003f87;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+  margin: 12px auto 0;
+  width: fit-content;
+}
+
+.register-container {
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.form-container,
+.welcome-container {
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+button,
+a.btn,
+a.back-btn,
+a.back-registered,
+a.admin-back-btn {
+  white-space: nowrap;
+}
+
+.register-container,
+.student-form,
+.admin-form,
+.forget-form {
+  padding-bottom: 15px;
+  margin-bottom: 15px;
+}
+
+.login-btn,
+.register-btn,
+.admin-login-btn,
+.admin-register-btn {
+  position: relative;
+  top: -10px;
+  right: 6px;
+  display: block;
+  width: 110px;
+  padding: 12px 0;
+  background-color: #003f87;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  margin: 10px auto;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 63, 135, 0.3);
+}

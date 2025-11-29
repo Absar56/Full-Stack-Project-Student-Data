@@ -1,28 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Profile</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta charset="UTF-8">
+  <title>Student Profile</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-    <div class="container">
-        <h2>Student Profile</h2>
-        <p>Name: {{ student.name }}</p>
-        <p>ID: {{ student.id }}</p>
-        <p>Age: {{ student.age }}</p>
-        <p>Gender: {{ student.gender }}</p>
-        <p>Email: {{ student.email }}</p>
-        <p>College Name: {{ student.college_name }}</p>
-        <p>Degree: {{ student.degree }}</p>
-        <p>Year of Study: {{ student.year_of_study }}</p>
-        <p>Field of Study: {{ student.field_of_study }}</p>
-        <p>Contact Number: {{ student.contact_number }}</p>
-        <p>Date of Birth: {{ student.date_of_birth }}</p>
-        <p>Address: {{ student.address }}</p>
-        <img src="{{ url_for('static', filename='photos/' + student.photo) }}" alt="Student Photo">
-        <a href="{{ url_for('admin') }}"><button>Go back to Admin Panel</button></a>
+<body class="background scroll-background">
+  <div class="form-container">
+    <h2>Student Profile</h2>
+
+    <div class="profile-block">
+      <p><strong>ID:</strong> <b>{{ student['id'] }}</b></p>
     </div>
+
+    <div class="profile-block">
+      <p><strong>Name:</strong> <b>{{ student['name'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>Age:</strong> <b>{{ student['age'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>Gender:</strong> <b>{{ student['gender'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>Email:</strong> <b>{{ student['email'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>Password:</strong> <b>{{ student['password'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>College Name:</strong> <b>{{ student['college_name'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>Degree:</strong> <b>{{ student['degree'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>Year of Study:</strong> <b>{{ student['year_of_study'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>Field of Study:</strong> <b>{{ student['field_of_study'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>Contact Number:</strong> <b>{{ student['contact_number'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>Date of Birth:</strong> <b>{{ student['date_of_birth'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <p><strong>Address:</strong> <b>{{ student['address'] }}</b></p>
+    </div>
+
+    <div class="profile-block">
+      <img src="{{ url_for('static', filename='uploads/' + student['photo']) }}" alt="Student Photo" class="profile-photo">
+    </div>
+
+    <div class="centered-btn" style="margin-top: 20px;">
+      <a href="{{ url_for('student_board') }}" class="btn back-registered">Back to Registered Students</a>
+    </div>
+  </div>
 </body>
 </html>

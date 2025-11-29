@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Welcome</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta charset="UTF-8">
+  <title>Welcome - Student Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-    <div class="container">
-        <h2>Welcome to Student Management System</h2>
-        <a href="{{ url_for('login') }}"><button class="login-btn">Student Login</button></a>
-        <a href="{{ url_for('admin') }}"><button class="update-btn">Admin Panel</button></a>
+<body class="background">
+  <div class="welcome-container">
+    <h1 class="welcome-heading">Welcome to Student Management System</h1>
+    <div class="button-group">
+      <a href="{{ url_for('student_login') }}" class="btn">Student Login</a>
+      <a href="{{ url_for('admin_login') }}" class="btn">Admin Login</a>
     </div>
+  </div>
 </body>
 </html>

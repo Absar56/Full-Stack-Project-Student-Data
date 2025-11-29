@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="background">
+  <div class="form-container forget-form student-form">
+    <h2>Forgot Password</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-message">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('forget') }}">
+      <label for="email">Enter your registered Email:</label>
+      <input type="email" name="email" id="email" required>
+
+      <button type="submit" class="send-otp-btn">Send OTP</button>
+    </form>
+
+    <div class="link-buttons forget-links">
+      <a href="{{ url_for('student_login') }}">Back to Login</a>
+      <a href="{{ url_for('welcome') }}">Home</a>
+    </div>
+  </div>
+</body>
+</html>

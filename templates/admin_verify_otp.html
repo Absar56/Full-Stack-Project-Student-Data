@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Verify OTP</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="background">
+  <div class="form-container">
+    <h2>Verify OTP</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-message">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('admin_verify_otp') }}">
+      <label for="otp">Enter OTP:</label>
+      <input type="text" name="otp" id="otp" required placeholder="Enter the 6-digit OTP">
+
+      <button type="submit" class="btn" style="display:block; margin:20px auto;">Verify OTP</button>
+      <a href="{{ url_for('admin_login') }}" class="admin-back-btn">Back to Admin Login</a>
+    </form>
+  </div>
+</body>
+</html>

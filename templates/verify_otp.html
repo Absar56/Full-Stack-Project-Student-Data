@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OTP Verification</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .verify-otp-btn {
+      display: block;
+      margin: 20px auto;
+      text-align: center;
+    }
+
+    .link-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .link-buttons a {
+      background-color: #003f87;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.3s;
+      width: auto; 
+    }
+
+  </style>
+</head>
+<body class="background">
+  <div class="form-container forget-form student-form">
+    <h2>OTP Verification for {{ student.name }}</h2>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-message">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('verify_otp_route', id=student.id) }}">
+      <input type="hidden" name="otp" value="{{ otp }}">
+      <label for="entered_otp">Enter OTP sent to your email:</label>
+      <input type="text" name="entered_otp" id="entered_otp" required>
+
+      <button type="submit" class="verify-otp-btn">Verify OTP</button>
+    </form>
+
+    <div class="link-buttons verify_otp-links">
+      <a href="{{ url_for('forget') }}">Resend OTP</a>
+      <a href="{{ url_for('student_login') }}">Back to Login</a>
+    </div>
+  </div>
+</body>
+</html>
